@@ -58,8 +58,12 @@ export async function setupDrizzle(config: ProjectConfig) {
 
 function drizzleConfigContent(db: SQL_DATABASE, lang: Language) {
     const dialect = db !== "mariadb" ? drizzleDialectMap[db] : "mysql";
+    const tripleSlashReference =
+        lang === "ts" ? `/// <reference types="node" />\n\n` : "";
 
-    return `import { defineConfig } from "drizzle-kit";
+    return `${tripleSlashReference}import { defineConfig } from "drizzle-kit";
+
+if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set");
 
 const config = defineConfig({
     strict: true,
