@@ -6,6 +6,7 @@ import {
     promptLanguage,
     promptPkgManager,
 } from "../cli";
+import { displayBanner } from "../cli";
 import { ormsList, tsConfigFileLocation } from "../config";
 import { generateFile, isFileExists } from "../utils";
 import { tsConfig } from "../managers";
@@ -13,8 +14,6 @@ import { initializeNodeProject, installPackagesWithManager } from "./installer";
 import type { ProjectConfig } from "../types";
 
 export async function getInteractiveInputs(): Promise<ProjectConfig> {
-    const { displayBanner } = await import("../cli");
-
     console.clear();
     displayBanner();
 
