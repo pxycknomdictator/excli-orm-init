@@ -5,7 +5,6 @@ export const tsConfig = {
         module: "es2022",
         moduleResolution: "bundler",
         target: "es2022",
-        esModuleInterop: true,
         types: ["node"],
         sourceMap: true,
         declaration: true,
